@@ -1,0 +1,313 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#FAF8F3] text-zinc-900 transition-colors duration-300 dark:bg-[#09090B] dark:text-[#F4F4F5];
+  }
+}
+
+@keyframes cardFadeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* =========================================================
+   LIGHT MODE: WARM IVORY-CHAMPAGNE STUDIO CANVAS
+   ========================================================= */
+html:not(.dark) body,
+html:not(.dark) [class*="bg-[#07"],
+html:not(.dark) [class*="bg-[#08"],
+html:not(.dark) [class*="bg-[#09"],
+html:not(.dark) [class*="bg-[#0A"],
+html:not(.dark) .bg-zinc-950 {
+  background: radial-gradient(circle at 85% 18%, #FEF3C7 0%, #FAF8F3 45%, #F5F2EA 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Full-width sections stay transparent so the warm studio canvas flows smoothly */
+html:not(.dark) section[class*="bg-[#0"],
+html:not(.dark) section[class*="bg-[#1"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* =========================================================
+   LIGHT MODE: ELEVATED PEARL CARDS & MODALS
+   ========================================================= */
+html:not(.dark) main [class*="bg-[#0B"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-[#0C"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-[#0D"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-[#0E"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-[#0F"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-[#10"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-[#11"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-[#12"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-[#13"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-[#14"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-[#15"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-[#16"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-[#17"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-[#18"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-[#19"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-[#1A"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-zinc-9"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-neutral-9"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="bg-slate-9"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="from-[#1"]:not(:has(> img:only-child)),
+html:not(.dark) main [class*="from-zinc-9"]:not(:has(> img:only-child)),
+html:not(.dark) main article,
+html:not(.dark) main a.group:not(.bg-amber-400):not(.bg-amber-500) {
+  background: linear-gradient(155deg, #FFFFFF 0%, #FAF8F3 58%, #F2EFE7 100%) !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.24) !important;
+  box-shadow:
+    0 14px 34px -8px rgba(15, 23, 42, 0.13),
+    0 4px 12px -2px rgba(217, 119, 6, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  animation: cardFadeRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease !important;
+}
+
+/* Interactive Card Hover Lift + Golden Highlight Halo */
+html:not(.dark) main .group:hover,
+html:not(.dark) main article:hover,
+html:not(.dark) main [class*="bg-[#1"]:not(:has(> img:only-child)):hover,
+html:not(.dark) main [class*="bg-zinc-9"]:not(:has(> img:only-child)):hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: rgba(245, 158, 11, 0.72) !important;
+  box-shadow:
+    0 24px 44px -10px rgba(15, 23, 42, 0.18),
+    0 10px 24px -6px rgba(245, 158, 11, 0.26),
+    0 0 0 2px rgba(245, 158, 11, 0.2) !important;
+}
+
+html:not(.dark) .min-h-screen:hover,
+html:not(.dark) main:hover,
+html:not(.dark) section:hover {
+  transform: none !important;
+}
+
+/* =========================================================
+   3D GLASSES SHOWCASE CARD: WHITE & GOLD STUDIO GRADIENT
+   ========================================================= */
+html:not(.dark) main div:has(> canvas) {
+  background: radial-gradient(
+    circle at 50% 35%,
+    #FFFFFF 0%,
+    #FFFBEB 46%,
+    #FDE68A 86%,
+    #FCD34D 100%
+  ) !important;
+  border: 2px solid rgba(217, 119, 6, 0.42) !important;
+  box-shadow:
+    0 24px 50px -12px rgba(180, 83, 9, 0.24),
+    0 10px 24px -6px rgba(15, 23, 42, 0.1),
+    inset 0 2px 14px rgba(255, 255, 255, 0.95) !important;
+}
+
+html:not(.dark) main canvas {
+  background: transparent !important;
+}
+
+/* =========================================================
+   PROTECT PRODUCT & CATEGORY IMAGES
+   ========================================================= */
+html:not(.dark) main div:has(> img:only-child),
+html:not(.dark) main figure:has(> img) {
+  background: #141418 !important;
+  overflow: hidden;
+}
+
+html:not(.dark) main div:has(> img) > div[class*="bg-gradient-to-"],
+html:not(.dark) main div:has(> img) > span[class*="bg-gradient-to-"] {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+html:not(.dark) img {
+  position: relative;
+  z-index: 2 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* =========================================================
+   HERO HEADLINE ("Engineered to Fit.") & CHECKUP CTA BANNER
+   ========================================================= */
+html:not(.dark) h1 span,
+html:not(.dark) .bg-clip-text {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #92400E !important;
+  color: #92400E !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+html:not(.dark) main div[class*="bg-gradient-to-"][class*="from-amber"]:not(:has(> img)),
+html:not(.dark) main section[class*="bg-gradient-to-"][class*="from-amber"]:not(:has(> img)) {
+  background-image: linear-gradient(125deg, #FFFBEB 0%, #FEF3C7 45%, #F8FAFC 100%) !important;
+  background-color: #FFFBEB !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.4) !important;
+  box-shadow:
+    0 18px 38px -8px rgba(15, 23, 42, 0.14),
+    0 6px 16px -4px rgba(245, 158, 11, 0.2) !important;
+}
+
+/* =========================================================
+   FORM INPUTS, CHIPS & HIGH-CONTRAST TEXT
+   ========================================================= */
+html:not(.dark) input,
+html:not(.dark) select,
+html:not(.dark) textarea,
+html:not(.dark) main [class*="bg-black/"]:not(:has(> img:only-child)) {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 1px solid rgba(15, 23, 42, 0.18) !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05) !important;
+}
+
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+  color: #64748B !important;
+}
+
+html:not(.dark) main [class*="bg-white/"] {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+}
+
+html:not(.dark) main [class*="border-white/"] {
+  border-color: rgba(15, 23, 42, 0.15) !important;
+}
+
+html:not(.dark) h1,
+html:not(.dark) h2 {
+  color: #0F172A !important;
+  letter-spacing: -0.015em;
+}
+
+html:not(.dark) h3,
+html:not(.dark) h4,
+html:not(.dark) .text-white {
+  color: #111827 !important;
+  font-weight: 700;
+}
+
+html:not(.dark) .text-amber-400,
+html:not(.dark) .text-amber-300,
+html:not(.dark) .text-amber-500 {
+  color: #B45309 !important;
+  font-weight: 800 !important;
+}
+
+html:not(.dark) .text-emerald-400,
+html:not(.dark) .text-emerald-300 {
+  color: #047857 !important;
+  font-weight: 700 !important;
+}
+
+html:not(.dark) .text-zinc-200,
+html:not(.dark) .text-zinc-300 {
+  color: #1E293B !important;
+}
+
+html:not(.dark) .text-zinc-400,
+html:not(.dark) .text-zinc-500,
+html:not(.dark) .text-zinc-600 {
+  color: #475569 !important;
+}
+
+/* Primary Gold Shimmer Buttons (Explore 300+ Collection, Reserve Slot, Sign In) */
+html:not(.dark) .bg-amber-400,
+html:not(.dark) .bg-amber-500,
+html:not(.dark) main a.bg-amber-400,
+html:not(.dark) main a.bg-amber-500 {
+  background: linear-gradient(120deg, #FBBF24, #F59E0B, #FBBF24) !important;
+  background-size: 200% 200% !important;
+  animation: goldShimmer 4s ease infinite;
+  color: #09090B !important;
+  font-weight: 800 !important;
+  border: none !important;
+  box-shadow: 0 10px 24px -4px rgba(245, 158, 11, 0.5) !important;
+}
+
+html:not(.dark) .bg-emerald-600,
+html:not(.dark) .bg-emerald-600 *,
+html:not(.dark) .bg-red-600,
+html:not(.dark) .bg-red-600 * {
+  color: #FFFFFF !important;
+}
+
+/* =========================================================
+   DARK MODE CARD HOVER & ENTRANCE ANIMATION
+   ========================================================= */
+html.dark .group,
+html.dark article {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              
+              border-color 0.35s ease;
+}
+
+html.dark .group:hover,
+html.dark article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 10px -12px rgba(251, 191, 36, 0.15);
+}
+
+
+
+/* =========================================================
+   FIX: MODALS RENDERED OUTSIDE <main> (e.g. FaceShapeQuiz)
+   ========================================================= */
+html:not(.dark) .fixed [class*="bg-[#0"],
+html:not(.dark) .fixed [class*="bg-[#1"],
+html:not(.dark) .fixed [class*="bg-zinc-9"] {
+  background: linear-gradient(155deg, #FFFFFF 0%, #FAF8F3 60%, #F2EFE7 100%) !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.28) !important;
+  box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.25) !important;
+}
+
+/* Keep the modal backdrop overlay dark translucent */
+html:not(.dark) .fixed.inset-0[class*="bg-black"] {
+  background: rgba(15, 23, 42, 0.55) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Style the 5 face-shape option buttons inside the modal */
+html:not(.dark) .fixed button[class*="bg-white/"],
+html:not(.dark) .fixed button[class*="bg-black/"] {
+  background-color: #FFFFFF !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+html:not(.dark) .fixed button[class*="border-amber"] {
+  background-color: #FFFBEB !important;
+  border-color: #D97706 !important;
+}
