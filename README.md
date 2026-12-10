@@ -1,15 +1,34 @@
-# LUMIÈRE OPTICS 3D — Luxury Eyewear & Sunglasses Studio (v2.0)
+# FOCAL OPTICS STUDIO — Luxury Eyewear & Sunglasses Studio 
+
+A modern full-stack-style React & Three.js eyewear e-commerce and optometry consultation platform featuring interactive 3D frame inspection, Light/Dark studio themes, AI face-shape matching, custom prescription lens configuration, and an Admin Command Center.
+
+---
 
 ## Highlights
-- **Real-Time WebGL 3D Moving Glasses (Three.js):** Procedural 3D sculpted frames with metallic titanium/acetate materials, physical reflective lenses, double bridge, nose pads, hinges, and curved temples that react live to **cursor movement, click-drag 360° orbit, and scrollbar choreography**.
-- **300+ Products Catalog (`db.json`):** 200 Optical Frames (`Eyeglasses`, `Computer Glasses`, `Reading & Executive`) + 100 Sunglasses (`Sunglasses`, `Polarized Driving`) with photorealistic studio product photography and fast pagination.
-- **Customer & Admin Accounts:** Nested user JSON storing `orders`, `eyeCheckupSlots`, and `savedPrescriptions`.
 
-## Setup & Run
-1. `npm install`
-2. Terminal 1: `npm run server` (runs `json-server --watch db.json --port 5000`)
-3. Terminal 2: `npm run dev` (opens React Vite app at `http://localhost:5173`)
+- **Real-Time WebGL 3D Moving Glasses (Three.js):** Procedural 3D sculpted frames across five signature models (*Aurelia*, *Nocturne*, *Kinetix*, *Velvet*, and *Aether*) with metallic titanium/acetate materials, physical reflective lenses, double bridge, nose pads, hinges, and curved temples reacting live to **cursor movement, click-drag 360° orbit, and scroll choreography**.
+- **Adaptive Light & Dark Studio Themes:** Instant Light/Dark mode toggle persisted in `localStorage`, pairing a warm ivory-champagne gallery theme with a luxury obsidian-gold dark mode.
+- **300+ Products Catalog (`src/data/db.json`):** 200 Optical Frames (`Eyeglasses`, `Computer Glasses`, `Reading & Executive`) and 100 Sunglasses (`Sunglasses`, `Polarized Driving`) with instant filtering by category, frame shape, price range, and search.
+- **Zero-Backend Offline Persistence (`localStorage`):** Automatically seeds initial catalog, customer accounts, orders, and eye checkup slots from `src/data/db.json` into browser `localStorage`—deployable directly on static hosts (Vercel, Netlify, GitHub Pages) without running a separate API server.
+- **Admin Command Center with Single & Bulk Local Image Upload:**
+  - Upload single or multiple product images directly from your local computer with automatic HTML5 `<canvas>` compression.
+  - Manage inventory stock (`+5 Stock` quick restock or delete), update customer optical lab order statuses, and manage Hyderabad branch eye-checkup bookings (*Jubilee Hills*, *Hitech City*, *Banjara Hills*).
+- **AI Face-Shape Recommender & Custom Rx Builder:** Interactive face geometry modal (*Oval*, *Round*, *Square*, *Heart*, *Diamond*) and step-by-step prescription lens builder (`SPH`, `CYL`, `AXIS`, `PD`, plus Blue-Cut / Photochromic coatings).
 
-## Demo Credentials
-- **Admin:** `admin@lumiereoptics.com` / `admin123`
-- **Customer:** `harshith@example.com` / `user123`
+---
+
+## Tech Stack
+
+- **Frontend:** React 18, React Router v6, Vite
+- **3D Rendering:** Three.js (WebGL)
+- **Styling:** Tailwind CSS (`darkMode: 'class'`), Lucide React Icons
+- **State & Storage:** React Context API (`AuthContext`, `CartContext`, `ThemeContext`) + Browser `localStorage` seeded from `db.json`
+
+---
+
+## Setup & Run Locally
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/Uharshith/eyewear-sunglasses-studio-3d.git](https://github.com/Uharshith/eyewear-sunglasses-studio-3d.git)
+   cd eyewear-sunglasses-studio-3d
