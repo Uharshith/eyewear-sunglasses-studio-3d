@@ -1,10 +1,12 @@
-# FOCAL OPTICS STUDIO — Luxury Eyewear & Sunglasses Studio 
+# FOCAL OPTICS STUDIO — Luxury Eyewear & Sunglasses Studio
 
 A modern full-stack-style React & Three.js eyewear e-commerce and optometry consultation platform featuring interactive 3D frame inspection, Light/Dark studio themes, AI face-shape matching, custom prescription lens configuration, and an Admin Command Center.
 
+🌐 **Live Demo:** [https://eyewear-sunglasses-studio-3d.vercel.app/](https://eyewear-sunglasses-studio-3d.vercel.app/)
+
 ---
 
-## Highlights
+## ✨ Highlights
 
 - **Real-Time WebGL 3D Moving Glasses (Three.js):** Procedural 3D sculpted frames across five signature models (*Aurelia*, *Nocturne*, *Kinetix*, *Velvet*, and *Aether*) with metallic titanium/acetate materials, physical reflective lenses, double bridge, nose pads, hinges, and curved temples reacting live to **cursor movement, click-drag 360° orbit, and scroll choreography**.
 - **Adaptive Light & Dark Studio Themes:** Instant Light/Dark mode toggle persisted in `localStorage`, pairing a warm ivory-champagne gallery theme with a luxury obsidian-gold dark mode.
@@ -17,18 +19,30 @@ A modern full-stack-style React & Three.js eyewear e-commerce and optometry cons
 
 ---
 
-## Tech Stack
+## 🛠️ Tech Stack
 
 - **Frontend:** React 18, React Router v6, Vite
 - **3D Rendering:** Three.js (WebGL)
 - **Styling:** Tailwind CSS (`darkMode: 'class'`), Lucide React Icons
 - **State & Storage:** React Context API (`AuthContext`, `CartContext`, `ThemeContext`) + Browser `localStorage` seeded from `db.json`
+- **Deployment:** Vercel
 
 ---
 
-## Setup & Run Locally
+## 📁 Project Structure
 
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/Uharshith/eyewear-sunglasses-studio-3d.git](https://github.com/Uharshith/eyewear-sunglasses-studio-3d.git)
-   cd eyewear-sunglasses-studio-3d
+```text
+eyewear-sunglasses-studio-3d/
+├── public/                 # Static assets
+├── src/
+│   ├── components/         # Reusable UI, 3D Canvas viewer, Rx Builder, Modals
+│   ├── context/            # AuthContext, CartContext, ThemeContext
+│   ├── data/
+│   │   └── db.json         # Seed database (300+ eyewear products, users, bookings)
+│   ├── pages/              # Home, Catalog, ProductDetail, AdminDashboard, Checkout
+│   ├── App.jsx             # Root routing and theme wrapper
+│   └── main.jsx            # Entry point
+├── index.html
+├── package.json
+├── tailwind.config.js
+└── vite.config.js
